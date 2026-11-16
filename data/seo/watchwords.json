@@ -48,5 +48,15 @@
     "keyword": "aave スラング",
     "targetPage": "/slang",
     "priority": "medium"
+  },
+  {
+    "keyword": "black queen 意味 黒人",
+    "targetPath": "/slang/queen",
+    "priority": "medium"
+  },
+  {
+    "keyword": "front on",
+    "targetPath": "/slang/front",
+    "priority": "medium"
   }
 ]
