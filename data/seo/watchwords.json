@@ -51,12 +51,12 @@
   },
   {
     "keyword": "black queen 意味 黒人",
-    "targetPath": "/slang/queen",
+    "targetPage": "/slang/queen",
     "priority": "medium"
   },
   {
     "keyword": "front on",
-    "targetPath": "/slang/front",
+    "targetPage": "/slang/front",
     "priority": "medium"
   }
 ]
