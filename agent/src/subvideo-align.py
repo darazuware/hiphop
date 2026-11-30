@@ -14,6 +14,9 @@ vocals = os.path.join(d, ".stems", "htdemucs", "audio", "vocals.wav")
 data, sr = sf.read(vocals, dtype="float32", always_2d=True)
 full = torch.from_numpy(data.T).mean(0, keepdim=True)
 full = torchaudio.functional.resample(full, sr, 16000); SR = 16000
+_m0 = json.load(open(os.path.join(d, "meta.json"))) if os.path.exists(os.path.join(d, "meta.json")) else {}
+if _m0.get("alignFrom") is not None: full[:, :int(_m0["alignFrom"] * SR)] = 0
+if _m0.get("alignTo") is not None: full[:, int(_m0["alignTo"] * SR):] = 0
 model = bundle.get_model(); tok = bundle.get_tokenizer(); aligner = bundle.get_aligner(); DICT = bundle.get_dict()
 
 def norm(s):
@@ -71,7 +74,7 @@ def is_bad(ws):
 
 texts = [l[0] for l in lines]
 print(f"[align] global: {sum(len(norm(t)) for t in texts)} words", flush=True)
-fa = align(texts)
+fa = align(texts, float(os.environ.get("ALIGN_T0", 0)), float(os.environ["ALIGN_T1"]) if os.environ.get("ALIGN_T1") else None)
 windows = []
 for rnd in range(3):
     bad = [i for i, ws in enumerate(fa) if is_bad(ws)]
@@ -90,6 +93,32 @@ for rnd in range(3):
             fa[k] = sub[k - a]
         windows.append({"round": rnd, "lines": [r[0], r[-1]], "window": [round(t0, 2), round(t1, 2)]})
         print(f"[align] window round{rnd} lines {r[0]}-{r[-1]} [{t0:.1f}-{t1:.1f}]", flush=True)
+
+_mp = os.path.join(d, "meta.json")
+for bw in (json.load(open(_mp)).get("blockWindows") or [] if os.path.exists(_mp) else []):
+    a, b = bw["from"], bw["to"]
+    fa[a:b + 1] = align(texts[a:b + 1], bw["t0"], bw["t1"])
+    print(f"[align] blockWindow lines {a}-{b} [{bw['t0']}-{bw['t1']}]", flush=True)
+
+_lw = (json.load(open(_mp)).get("lineWindows") or {}) if os.path.exists(_mp) else {}
+for k, (a0, a1) in _lw.items():
+    k = int(k)
+    fa[k] = align([texts[k]], a0, a1)[0]
+    print(f"[align] lineWindow line {k} [{a0}-{a1}]", flush=True)
+
+_ws = (json.load(open(_mp)).get("wordStarts") or {}) if os.path.exists(_mp) else {}
+for k, st in _ws.items():
+    k = int(k); w = fa[k]
+    for j, v in enumerate(st):
+        w[j]["s"] = v
+        w[j]["e"] = st[j + 1] if j + 1 < len(st) else min(max(w[j]["e"], v + 0.2), v + 0.2)
+
+_we = (json.load(open(_mp)).get("wordEnds") or {}) if os.path.exists(_mp) else {}
+for k, en in _we.items():
+    k = int(k); w = fa[k]
+    for j, v in enumerate(en):
+        if v is not None and j < len(w):
+            w[j]["e"] = v
 
 rep = {"lines": len(fa), "windows": windows, "stats": []}
 for i, ws in enumerate(fa):
