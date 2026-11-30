@@ -58,5 +58,35 @@
     "keyword": "front on",
     "targetPage": "/slang/front",
     "priority": "medium"
+  },
+  {
+    "keyword": "hood 意味 スラング",
+    "targetPage": "/slang/hood",
+    "priority": "medium"
+  },
+  {
+    "keyword": "raw 意味 スラング",
+    "targetPage": "/slang/raw",
+    "priority": "medium"
+  },
+  {
+    "keyword": "son 意味 スラング",
+    "targetPage": "/slang/son",
+    "priority": "medium"
+  },
+  {
+    "keyword": "ill スラング",
+    "targetPage": "/slang/ill",
+    "priority": "medium"
+  },
+  {
+    "keyword": "hold you down 意味",
+    "targetPage": "/songs/hold-you-down",
+    "priority": "medium"
+  },
+  {
+    "keyword": "gangsta's paradise 和訳",
+    "targetPage": "/songs/gangstas-paradise",
+    "priority": "medium"
   }
 ]
