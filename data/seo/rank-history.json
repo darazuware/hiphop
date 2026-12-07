@@ -614,5 +614,203 @@
     "ctr": 25,
     "source": "gsc",
     "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "ヒップホップ 和訳",
+    "targetPath": "/",
+    "rank": null,
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "ヒップホップ スラング 意味",
+    "targetPath": "/slang",
+    "rank": null,
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "ヒップホップ スラング",
+    "targetPath": "/slang",
+    "rank": 35,
+    "impressions": 2,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "ヒップホップ 英語 スラング",
+    "targetPath": "/slang",
+    "rank": null,
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "AAVE とは",
+    "targetPath": "/columns/aave-hiphop-language",
+    "rank": null,
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "黒人英語 スラング",
+    "targetPath": "/slang",
+    "rank": null,
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "ラップ 歌詞 和訳",
+    "targetPath": "/",
+    "rank": null,
+    "impressions": 0,
+    "clicks": 0,
+    "ctr": null,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "cop 意味 スラング",
+    "targetPath": "/slang/cop",
+    "rank": 10.3,
+    "impressions": 6,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "crib 意味",
+    "targetPath": "/slang/crib",
+    "rank": 9.3,
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "aave スラング",
+    "targetPath": "/slang",
+    "rank": 7.4,
+    "impressions": 14,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "black queen 意味 黒人",
+    "targetPath": "/slang/queen",
+    "rank": 1,
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "front on",
+    "targetPath": "/slang/front",
+    "rank": 1,
+    "impressions": 3,
+    "clicks": 1,
+    "ctr": 33.33,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "hood 意味 スラング",
+    "targetPath": "/slang/hood",
+    "rank": 9.5,
+    "impressions": 291,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "raw 意味 スラング",
+    "targetPath": "/slang/raw",
+    "rank": 9.5,
+    "impressions": 230,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "son 意味 スラング",
+    "targetPath": "/slang/son",
+    "rank": 4.7,
+    "impressions": 177,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "ill スラング",
+    "targetPath": "/slang/ill",
+    "rank": 6.9,
+    "impressions": 134,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "hold you down 意味",
+    "targetPath": "/songs/hold-you-down",
+    "rank": 3.3,
+    "impressions": 139,
+    "clicks": 0,
+    "ctr": 0,
+    "source": "gsc",
+    "windowDays": 28
+  },
+  {
+    "date": "2026-12-07",
+    "keyword": "gangsta's paradise 和訳",
+    "targetPath": "/songs/gangstas-paradise",
+    "rank": 10.3,
+    "impressions": 38,
+    "clicks": 3,
+    "ctr": 7.89,
+    "source": "gsc",
+    "windowDays": 28
   }
 ]

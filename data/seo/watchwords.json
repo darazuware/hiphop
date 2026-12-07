@@ -88,5 +88,15 @@
     "keyword": "gangsta's paradise 和訳",
     "targetPage": "/songs/gangstas-paradise",
     "priority": "medium"
+  },
+  {
+    "keyword": "my sun 意味",
+    "targetPath": "/slang/son",
+    "priority": "medium"
+  },
+  {
+    "keyword": "i bet it is 意味",
+    "targetPath": "/slang/bet",
+    "priority": "medium"
   }
 ]
