@@ -3,12 +3,12 @@
   "redirects": [
     {
       "source": "/tt",
-      "destination": "/?utm_source=tiktok&utm_medium=social&utm_campaign=profile",
+      "destination": "/tiktok/?utm_source=tiktok&utm_medium=social&utm_campaign=profile",
       "permanent": false
     },
     {
       "source": "/tt/",
-      "destination": "/?utm_source=tiktok&utm_medium=social&utm_campaign=profile",
+      "destination": "/tiktok/?utm_source=tiktok&utm_medium=social&utm_campaign=profile",
       "permanent": false
     }
   ],

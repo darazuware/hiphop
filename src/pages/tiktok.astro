@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { songs } from '../data/songs';
+import { TIKTOK_RECENT_SONGS, TIKTOK_LINKS } from '../data/tiktok-landing';
+
+const items = TIKTOK_RECENT_SONGS.slice(0, 3)
+  .map(slug => songs.find(s => s.slug === slug))
+  .filter((s): s is (typeof songs)[number] => s !== undefined);
+---
+<Layout title="TikTokから来たあなたへ | WAX&THINK" description="TikTokで紹介した曲の英語・スラング解説へ。" noindex={true}>
+  <main class="max-w-md mx-auto px-4 py-8">
+    <h1 class="text-xl font-bold mb-6 leading-snug">TikTokで見た曲、歌詞の意味はここ</h1>
+    <ul class="space-y-3 mb-8">
+      {items.map(s => (
+        <li>
+          <a href={s.slug} data-landing-target={s.slug}
+            class="flex items-center gap-3 p-3 bg-[var(--c-surface)] border border-[var(--c-border)] rounded-lg hover:border-[var(--c-gold)] transition-colors">
+            <img src={`/images/covers/${s.slug.replace('/songs/', '')}.jpg`} alt="" width="56" height="56" loading="eager" class="w-14 h-14 rounded object-cover shrink-0" />
+            <span class="min-w-0">
+              <span class="block text-xs text-[var(--c-muted)]">{s.artists}</span>
+              <span class="block text-sm font-semibold">{s.title}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="space-y-3">
+      <a href={TIKTOK_LINKS.slangDictionary.href} target="_blank" rel="noopener sponsored nofollow" data-landing-target="slang-dictionary-kindle"
+        class="block p-4 text-center text-sm border border-[var(--c-gold)] text-[var(--c-gold)] rounded-lg">
+        {TIKTOK_LINKS.slangDictionary.label} <span class="text-[10px]">[PR]</span>
+      </a>
+      <a href={TIKTOK_LINKS.amazonMusic.href} target="_blank" rel="noopener sponsored nofollow" data-landing-target="amazon-music-trial"
+        class="block p-4 text-center text-sm border border-[var(--c-border)] rounded-lg">
+        {TIKTOK_LINKS.amazonMusic.label} <span class="text-[10px]">[PR]</span>
+      </a>
+    </div>
+    <p class="mt-8 text-center text-xs"><a href="/" class="text-[var(--c-muted)] underline">曲一覧を見る</a></p>
+  </main>
+  <script is:inline>
+    document.addEventListener('click', function (e) {
+      var a = e.target instanceof Element && e.target.closest('a[data-landing-target]');
+      if (!a || typeof window.gtag !== 'function') return;
+      window.gtag('event', 'landing_click', { landing: 'tiktok', target: a.dataset.landingTarget, transport_type: 'beacon' });
+    });
+  </script>
+</Layout>
