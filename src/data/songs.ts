@@ -47,5 +47,5 @@ export const songs = [
 export const ranking = [
   { slug: "/songs/93-til-infinity", title: "93 'Til Infinity", artists: "Souls of Mischief" },
   { slug: "/songs/ny-state-of-mind", title: "N.Y. State of Mind", artists: "Nas" },
-  { slug: "/songs/slam-harder", title: "Slam Harder", artists: "Onyx" },
+  { slug: "/songs/juice-know-the-ledge", title: "Juice (Know the Ledge)", artists: "Eric B. & Rakim" },
 ];
