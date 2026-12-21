@@ -1,5 +1,17 @@
 [
   {
+    "id": "appreciated",
+    "anchor": [
+      "you",
+      "are",
+      "appreciated"
+    ],
+    "fallbackT": 5,
+    "manualSec": null,
+    "mvAbsent": true,
+    "captionSec": null
+  },
+  {
     "id": "had-beef",
     "anchor": [
       "me",
@@ -11,20 +23,81 @@
     ],
     "fallbackT": 17,
     "manualSec": null,
-    "captionSec": 12
+    "captionSec": 13
   },
   {
-    "id": "crack-fiend-black-queen",
+    "id": "mamas-place",
+    "anchor": [
+      "aint",
+      "a",
+      "woman",
+      "alive",
+      "that",
+      "could",
+      "take"
+    ],
+    "fallbackT": 29,
+    "manualSec": null,
+    "captionSec": 20
+  },
+  {
+    "id": "suspended",
+    "anchor": [
+      "suspended",
+      "from",
+      "school",
+      "and",
+      "scared",
+      "to",
+      "go",
+      "home"
+    ],
+    "fallbackT": 33,
+    "manualSec": null,
+    "captionSec": 23
+  },
+  {
+    "id": "baby-sister",
+    "anchor": [
+      "i",
+      "shed",
+      "tears",
+      "with",
+      "my",
+      "baby",
+      "sister"
+    ],
+    "fallbackT": 41,
+    "manualSec": null,
+    "captionSec": 29
+  },
+  {
+    "id": "different-daddies",
     "anchor": [
       "even",
-      "as",
-      "a",
-      "crack",
-      "fiend"
+      "though",
+      "we",
+      "had",
+      "different",
+      "daddies"
     ],
-    "fallbackT": 82,
+    "fallbackT": 50,
     "manualSec": null,
-    "captionSec": 58
+    "captionSec": 35
+  },
+  {
+    "id": "black-queen",
+    "anchor": [
+      "you",
+      "always",
+      "was",
+      "a",
+      "black",
+      "queen"
+    ],
+    "fallbackT": 84,
+    "manualSec": null,
+    "captionSec": 61
   },
   {
     "id": "raise-a-man",
@@ -43,57 +116,167 @@
   {
     "id": "welfare",
     "anchor": [
-      "poor",
-      "single",
-      "mother",
-      "on",
-      "welfare"
+      "you",
+      "always",
+      "was",
+      "committed"
     ],
-    "fallbackT": 100,
+    "fallbackT": 96,
     "manualSec": null,
-    "captionSec": 71
+    "captionSec": 70
+  },
+  {
+    "id": "pay-you-back",
+    "anchor": [
+      "theres",
+      "no",
+      "way",
+      "i",
+      "can",
+      "pay",
+      "you",
+      "back"
+    ],
+    "fallbackT": 102,
+    "manualSec": null,
+    "captionSec": 75
   },
   {
     "id": "place-no-one",
     "anchor": [
-      "place",
-      "no",
-      "one",
-      "above"
+      "lady",
+      "dont",
+      "you",
+      "know",
+      "we",
+      "love",
+      "ya"
     ],
-    "fallbackT": 113,
+    "fallbackT": 111,
     "manualSec": null,
-    "captionSec": 87
+    "captionSec": 81
   },
   {
-    "id": "slangin",
+    "id": "aint-nobody",
     "anchor": [
+      "aint",
+      "nobody",
+      "tell",
+      "us",
+      "it",
+      "was",
+      "fair"
+    ],
+    "fallbackT": 121,
+    "manualSec": null,
+    "captionSec": 98
+  },
+  {
+    "id": "passed-away",
+    "anchor": [
+      "he",
+      "passed",
+      "away",
+      "and",
       "i",
-      "needed",
+      "didnt",
+      "cry"
+    ],
+    "fallbackT": 125,
+    "manualSec": null,
+    "captionSec": 103
+  },
+  {
+    "id": "heartless",
+    "anchor": [
+      "they",
+      "say",
+      "im",
+      "wrong",
+      "and",
+      "im",
+      "heartless"
+    ],
+    "fallbackT": 130,
+    "manualSec": null,
+    "captionSec": 109
+  },
+  {
+    "id": "young-brother",
+    "anchor": [
+      "they",
+      "showed",
+      "a",
+      "young",
+      "brother",
+      "love"
+    ],
+    "fallbackT": 136,
+    "manualSec": null,
+    "captionSec": 118
+  },
+  {
+    "id": "mailbox",
+    "anchor": [
+      "it",
+      "feels",
+      "good",
+      "puttin",
       "money",
-      "of",
-      "my",
-      "own",
-      "so",
-      "i",
-      "started"
+      "in",
+      "your",
+      "mailbox"
     ],
-    "fallbackT": 140,
+    "fallbackT": 152,
     "manualSec": null,
-    "captionSec": 122
+    "captionSec": 128
   },
   {
-    "id": "sell-rocks",
+    "id": "pay-rent",
     "anchor": [
-      "even",
-      "though",
       "i",
-      "sell",
-      "rocks"
+      "love",
+      "payin",
+      "rent",
+      "when",
+      "the",
+      "rent",
+      "is",
+      "due"
     ],
-    "fallbackT": 150,
+    "fallbackT": 156,
+    "manualSec": 131.9,
+    "captionSec": 132
+  },
+  {
+    "id": "when-low",
+    "anchor": [
+      "when",
+      "i",
+      "was",
+      "low",
+      "you",
+      "was",
+      "there",
+      "for",
+      "me"
+    ],
+    "fallbackT": 162,
     "manualSec": null,
-    "captionSec": 125
+    "captionSec": 137
+  },
+  {
+    "id": "hot-plate",
+    "anchor": [
+      "comin",
+      "home",
+      "after",
+      "work",
+      "late"
+    ],
+    "fallbackT": 167,
+    "manualSec": 142.5,
+    "captionSec": 144
   },
   {
     "id": "scraps",
@@ -107,8 +290,23 @@
       "given"
     ],
     "fallbackT": 173,
+    "manualSec": 149,
+    "captionSec": 149
+  },
+  {
+    "id": "road-rough",
+    "anchor": [
+      "raise",
+      "two",
+      "bad",
+      "kids",
+      "on",
+      "your",
+      "own"
+    ],
+    "fallbackT": 179,
     "manualSec": null,
-    "captionSec": 142
+    "captionSec": 158
   },
   {
     "id": "pour-out-liquor",
@@ -123,19 +321,79 @@
     "captionSec": 183
   },
   {
+    "id": "back-in-focus",
+    "anchor": [
+      "when",
+      "it",
+      "seems",
+      "that",
+      "im",
+      "hopeless"
+    ],
+    "fallbackT": 204,
+    "manualSec": null,
+    "captionSec": 189
+  },
+  {
+    "id": "act-crazy",
+    "anchor": [
+      "and",
+      "even",
+      "though",
+      "i",
+      "act",
+      "crazy"
+    ],
+    "fallbackT": 215,
+    "manualSec": null,
+    "captionSec": 206
+  },
+  {
+    "id": "stayed-real",
+    "anchor": [
+      "you",
+      "never",
+      "kept",
+      "a",
+      "secret",
+      "always",
+      "stayed",
+      "real"
+    ],
+    "fallbackT": 221,
+    "manualSec": null,
+    "captionSec": 214
+  },
+  {
     "id": "brighter-day",
     "anchor": [
+      "i",
+      "wish",
+      "i",
+      "could",
+      "take",
+      "the",
+      "pain",
+      "away"
+    ],
+    "fallbackT": 226,
+    "manualSec": null,
+    "captionSec": 223
+  },
+  {
+    "id": "hold-on",
+    "anchor": [
+      "everything",
+      "will",
+      "be",
+      "alright",
       "if",
       "you",
-      "can",
-      "make",
-      "it",
-      "through",
-      "the",
-      "night"
+      "hold",
+      "on"
     ],
-    "fallbackT": 228,
+    "fallbackT": 230,
     "manualSec": null,
-    "captionSec": 220
+    "captionSec": 228
   }
 ]

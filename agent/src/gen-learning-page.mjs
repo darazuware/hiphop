@@ -27,7 +27,8 @@ const attr = (s) => String(s).replace(/"/g, "&quot;");
 const jsq = (s) => String(s).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 // 1〜2文ごとに<p>を割る（docs/article-tone.md 文体ルール5）。「。」で文を切り、2文ずつまとめる。
 const splitPara = (p) => {
-  const sents = p.split(/(?<=。)(?![」）』）])/).map((x) => x.trim()).filter(Boolean);
+  const masked = p.replace(/<[^>]*>/g, (m) => m.replace(/。/g, "\u0001"));
+  const sents = masked.split(/(?<=。)(?![」）』）])/).map((x) => x.replace(/\u0001/g, "。").trim()).filter(Boolean);
   const out = [];
   for (let i = 0; i < sents.length; i += 2) out.push(sents.slice(i, i + 2).join(""));
   return out;
@@ -87,22 +88,27 @@ const keywords = spec.keywords
   .map(([w, d]) => `            ['${jsq(w)}', '${jsq(d)}'],`)
   .join("\n");
 
-const section = (id, title, items) => `    <section id="${id}" class="mb-12">
+const section = (id, title, items, after = "") => `    <section id="${id}" class="mb-12">
 ${H2(title)}
       <div class="space-y-3 text-sm text-[var(--c-muted)] leading-relaxed">
 ${PT(items, "        ")}
-      </div>
+      </div>${after}
     </section>`;
 
+// 元ネタYouTubeは冒頭でなくサンプル説明（behind）の中に置く（恒久ルール・2026-10-30）
+const sampleEmbed = spec.sampleYoutubeId
+  ? `\n      <SampleYoutube id="${spec.sampleYoutubeId}" title="${attr(spec.sampleTitle || "元ネタ")}" />`
+  : "";
+
 const sampleProps = spec.sampleYoutubeId
-  ? `\n  sampleYoutubeId="${spec.sampleYoutubeId}"\n  sampleTitle="${attr(spec.sampleTitle || "")}"`
+  ? `\n  sampleYoutubeId="${spec.sampleYoutubeId}"\n  sampleTitle="${attr(spec.sampleTitle || "")}"\n  sampleInContent={true}`
   : "";
 
 const out = `---
 import LearningUnit from '../../components/LearningUnit.astro';
 import QuickSlang from '../../components/QuickSlang.astro';
 import SongLayout from '../../layouts/SongLayout.astro';
-${(spec.extraImports || []).map((l) => l + "\n").join("")}
+${spec.sampleYoutubeId ? "import SampleYoutube from '../../components/SampleYoutube.astro';\n" : ""}${(spec.extraImports || []).map((l) => l + "\n").join("")}
 import tsData from '../../../agent/${slug}/assets/units-timestamps.json';
 const YT = "${spec.youtubeId}";
 const TS = Object.fromEntries(tsData.map((u) => [u.id, { t: u.t, approx: u.approx }]));
@@ -177,7 +183,7 @@ ${keywords}
       </div>
     </section>
 
-${section("behind", "制作の裏側", spec.behind)}
+${section("behind", "制作の裏側", spec.behind, sampleEmbed)}
 
 ${section("legacy", "評価とその後", spec.legacy)}
 

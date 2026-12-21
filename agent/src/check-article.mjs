@@ -22,6 +22,7 @@
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { findDuplicateTimestamps } from "./timestamp-order.mjs";
 
 const projectRoot = new URL("../../", import.meta.url).pathname.replace(/\/$/, "");
 const argv = process.argv.slice(2);
@@ -117,6 +118,29 @@ step("[YT] YouTube埋め込み", `node agent/src/check-youtube.mjs ${slug}`);
   }
 }
 
+// 2.55 元ネタYouTubeの位置（恒久ルール・2026-10-30）: 冒頭でなくサンプル説明の中に置く。
+//      sampleYoutubeId があるなら sampleInContent={true} ＋本文（#behind）内に同IDの埋め込みが必須。
+{
+  console.log("\n━━━ [SMP] 元ネタ動画の位置 ━━━");
+  const astroSrc = readFileSync(astroPath, "utf-8");
+  const sid = astroSrc.match(/sampleYoutubeId="([^"]+)"/)?.[1];
+  if (!sid) {
+    console.log("⏭️  sampleYoutubeId なし");
+    results.push({ label: "[SMP] 元ネタ動画の位置", ok: true });
+  } else {
+    const behind = astroSrc.match(/<section id="(?:behind|sample)"[\s\S]*?<\/section>/)?.[0] ?? "";
+    const inContent = /sampleInContent=\{true\}/.test(astroSrc);
+    const embedded = behind.includes(`id="${sid}"`) || behind.includes(`embed/${sid}`);
+    if (inContent && embedded) {
+      console.log("✅ 元ネタ動画はサンプル説明（#behind）内");
+      results.push({ label: "[SMP] 元ネタ動画の位置", ok: true });
+    } else {
+      console.error(`❌ 元ネタ動画が冒頭に出ています → SongLayout に sampleInContent={true}、#behind のサンプル説明の直後に <SampleYoutube id="${sid}" title="..." /> を置く`);
+      results.push({ label: "[SMP] 元ネタ動画の位置", ok: false });
+    }
+  }
+}
+
 // 2.6 頭出し時系列（learning型は .astro のunit出現順＝曲の時系列。t が逆行すると
 //     ▶頭出しラベルが 1:15→0:33→0:26… と戻り、自動追従スクロールも逆走する）。
 {
@@ -140,13 +164,18 @@ step("[YT] YouTube埋め込み", `node agent/src/check-youtube.mjs ${slug}`);
       if (t < prev - 0.01) inv.push(`${id}(${t})`);
       prev = Math.max(prev, t);
     }
-    if (inv.length || whisper.length) {
+    const dups = findDuplicateTimestamps(slug);
+    if (dups.length) {
+      console.error(`❌ 同じ秒の▶が複数unitにある: ${dups.map((d) => `${d.t}s(${d.ids.join(",")})`).join(" / ")}`);
+      console.error("   → node agent/src/gen-fallback-timestamps.mjs で解消。解消しなければ同じ行のunitを1つに統合するか実測秒を入れる");
+    }
+    if (inv.length || whisper.length || dups.length) {
       if (inv.length) console.error(`❌ unit出現順に対し t が逆行（非時系列）: ${inv.join(" / ")}`);
       if (whisper.length) console.error(`❌ 廃止済みwhisper由来のtが残存（gen-fallback-timestampsで再生成を）: ${whisper.length}件`);
       console.error("   → agent/" + slug + "/assets/units.json の fallbackT をDOM順に直す or .astroのunit並び替え → node agent/src/gen-fallback-timestamps.mjs --slug " + slug);
       results.push({ label: "[SEQ] 頭出し時系列", ok: false });
     } else {
-      console.log(`✅ ${ids.length}unit すべて時系列（t 非減少・whisper無し）`);
+      console.log(`✅ ${ids.length}unit すべて時系列（t 増加・重複なし・whisper無し）`);
       results.push({ label: "[SEQ] 頭出し時系列", ok: true });
     }
   }

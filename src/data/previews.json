@@ -126,6 +126,12 @@
     "title": "Fuck Compton",
     "album": "Penicillin On Wax"
   },
+  "gangstas-paradise": {
+    "id": 1584416372,
+    "artist": "クーリオ",
+    "title": "Gangsta's Paradise",
+    "album": "Gangsta's Paradise"
+  },
   "get-by": {
     "id": 1346018822,
     "artist": "タリブ・クウェリ",
@@ -143,6 +149,12 @@
     "artist": "ラキム",
     "title": "ゲス・フーズ・バッグ[オルタナティヴ・ミックス] (Alternate Mix)",
     "album": "The 18th Letter / The Book Of Life"
+  },
+  "halftime": {
+    "id": 77096691,
+    "artist": "NAS",
+    "title": "Halftime",
+    "album": "Illmatic"
   },
   "hold-you-down": null,
   "how-about-some-hardcore": {
@@ -241,6 +253,12 @@
     "title": "マセマティックス",
     "album": "Black On Both Sides"
   },
+  "memory-lane": {
+    "id": 77096692,
+    "artist": "NAS",
+    "title": "Memory Lane (Sittin' in da Park)",
+    "album": "Illmatic"
+  },
   "mr-slow-flow": {
     "id": 3951855631,
     "artist": "エヴィデンス",
@@ -277,6 +295,25 @@
     "title": "N.Y. State Of Mind",
     "album": "Coachella Nights (Live)"
   },
+  "ny-state-of-mind-pt-3": {
+    "id": 3708305522,
+    "artist": "NAS",
+    "title": "NY State Of Mind Pt. 3",
+    "album": "Light-Years",
+    "manual": true
+  },
+  "one-love": {
+    "id": 77096693,
+    "artist": "NAS",
+    "title": "One Love (feat. Q-Tip)",
+    "album": "Illmatic"
+  },
+  "one-time-4-your-mind": {
+    "id": 77096694,
+    "artist": "NAS",
+    "title": "One Time 4 Your Mind",
+    "album": "Illmatic"
+  },
   "ooh-la-la": {
     "id": 3788149962,
     "artist": "El-P",
@@ -289,6 +326,12 @@
     "artist": "ファーサイド",
     "title": "Passin' Me By",
     "album": "Bizarre Ride II The Pharcyde"
+  },
+  "pause-tapes": {
+    "id": 3708305552,
+    "artist": "NAS",
+    "title": "Pause Tapes",
+    "album": "Light-Years"
   },
   "phone-tap": {
     "id": 559431742,
@@ -338,6 +381,12 @@
     "title": "Regulate",
     "album": "HipHop Legends"
   },
+  "represent": {
+    "id": 77096695,
+    "artist": "NAS",
+    "title": "Represent",
+    "album": "Illmatic"
+  },
   "road-to-the-riches": null,
   "say": {
     "id": 1125040,
@@ -351,6 +400,12 @@
     "title": "Shimmy Shimmy Ya",
     "album": "Return to the 36 Chambers: The Dirty Version"
   },
+  "shine-together": {
+    "id": 3708305632,
+    "artist": "NAS",
+    "title": "Shine Together",
+    "album": "Light-Years"
+  },
   "shook-ones-pt-ii": {
     "id": 1044157,
     "artist": "モブ・ディープ",
@@ -358,6 +413,12 @@
     "album": "The Infamous"
   },
   "slam-harder": null,
+  "sons-young-kings": {
+    "id": 3708305572,
+    "artist": "NAS",
+    "title": "Sons (Young Kings)",
+    "album": "Light-Years"
+  },
   "soul-on-ice": {
     "id": 2331630235,
     "artist": "ラス・カス",
@@ -432,6 +493,7 @@
     "title": "The Light (International Radio Edit)",
     "album": "Electric Circus"
   },
+  "the-message": null,
   "the-next-episode": {
     "id": 128743595,
     "artist": "ドクター・ドレー",
@@ -480,10 +542,10 @@
     "title": "ワーク・ジ・アングルズ",
     "album": "The Platform"
   },
-  "represent": {
-    "id": 77096695,
+  "writers": {
+    "id": 3708305562,
     "artist": "NAS",
-    "title": "Represent",
-    "album": "Illmatic"
+    "title": "Writers",
+    "album": "Light-Years"
   }
 }
